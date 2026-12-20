@@ -1,0 +1,206 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "Public Sans", system-ui, -apple-system, sans-serif;
+  --font-readable: "Atkinson Hyperlegible", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  color-scheme: light;
+  --canvas: #f8fafc;
+  --surface: #ffffff;
+  --surface-subtle: #f1f5f9;
+  --border-color: #e2e8f0;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --accent: #1d4ed8;
+  --accent-hover: #1e40af;
+  --focus-ring: #1d4ed8;
+}
+
+.dark {
+  color-scheme: dark;
+  --canvas: #0b1120;
+  --surface: #111827;
+  --surface-subtle: #1e293b;
+  --border-color: #1e293b;
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --accent: #3b82f6;
+  --accent-hover: #60a5fa;
+  --focus-ring: #60a5fa;
+}
+
+html {
+  font-family: var(--font-sans);
+  scroll-behavior: smooth;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display);
+}
+
+/* Readable / low-vision typography mode */
+html.readable-font,
+html.readable-font body,
+html.readable-font h1,
+html.readable-font h2,
+html.readable-font h3,
+html.readable-font h4,
+html.readable-font button,
+html.readable-font input,
+html.readable-font textarea,
+html.readable-font select,
+html.readable-font .font-display {
+  font-family: var(--font-readable);
+  letter-spacing: 0.015em;
+  word-spacing: 0.06em;
+}
+
+html.readable-font p,
+html.readable-font li {
+  line-height: 1.78;
+}
+
+/* Adjustable text spacing controls (WCAG 1.4.12 style) */
+html.text-spacing-relaxed p,
+html.text-spacing-relaxed li,
+html.text-spacing-relaxed dd,
+html.text-spacing-relaxed textarea {
+  line-height: 1.75;
+  letter-spacing: 0.03em;
+  word-spacing: 0.09em;
+}
+
+html.text-spacing-relaxed p + p {
+  margin-top: 0.9em;
+}
+
+html.text-spacing-wide p,
+html.text-spacing-wide li,
+html.text-spacing-wide dd,
+html.text-spacing-wide textarea {
+  line-height: 1.95;
+  letter-spacing: 0.08em;
+  word-spacing: 0.16em;
+}
+
+html.text-spacing-wide p + p {
+  margin-top: 1.25em;
+}
+
+/* Global reduced motion mode */
+html.reduce-motion *,
+html.reduce-motion *::before,
+html.reduce-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Visible accessible focus indicators */
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+html.enhanced-focus :focus-visible {
+  outline: 3px solid #d97706;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px rgba(217, 119, 6, 0.2);
+}
+
+.dark.enhanced-focus :focus-visible {
+  outline: 3px solid #fbbf24;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px rgba(251, 191, 36, 0.25);
+}
+
+/* High contrast mode: strict foreground/background contrast and crisp boundaries */
+html.high-contrast {
+  --canvas: #ffffff;
+  --surface: #ffffff;
+  --surface-subtle: #f3f4f6;
+  --border-color: #000000;
+  --text-primary: #000000;
+  --text-secondary: #000000;
+  --text-muted: #111827;
+  --accent: #0000ee;
+  --focus-ring: #000000;
+}
+
+html.high-contrast.dark {
+  --canvas: #000000;
+  --surface: #000000;
+  --surface-subtle: #111111;
+  --border-color: #ffffff;
+  --text-primary: #ffffff;
+  --text-secondary: #ffffff;
+  --text-muted: #f3f4f6;
+  --accent: #ffff00;
+  --focus-ring: #ffff00;
+}
+
+html.high-contrast body {
+  background-color: var(--canvas);
+  color: var(--text-primary);
+}
+
+html.high-contrast [data-surface="panel"] {
+  background-color: var(--surface);
+  border-color: var(--border-color);
+  border-width: 2px;
+}
+
+html.high-contrast a:not([data-variant="button"]) {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Screen-reader skip link */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 100;
+  padding: 12px 18px;
+  background: #0f172a;
+  color: #ffffff;
+  font-weight: 600;
+  border-radius: 6px;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 16px;
+  outline: 3px solid #fbbf24;
+  outline-offset: 2px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Dark mode subtle optical legibility compensation */
+.dark body {
+  letter-spacing: 0.008em;
+}

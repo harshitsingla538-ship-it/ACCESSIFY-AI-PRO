@@ -1,0 +1,6 @@
+{
+  "name": "ACCESSIFY AI",
+  "description": "One Digital World. Accessible to Everyone. An AI-powered digital accessibility platform for text-to-speech, live captions, image descriptions, and simplified language.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
